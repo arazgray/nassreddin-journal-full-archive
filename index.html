@@ -192,8 +192,6 @@
       flex: 1 1 auto;
     }
 
-    #otherFiles { margin-top: 1.5rem; }
-
     .mega-hint {
       color: var(--ink-soft);
       margin-bottom: 1rem;
@@ -441,12 +439,6 @@
         <h2 id="yearsHeading"></h2>
       </div>
       <div class="year-grid" id="yearGrid"></div>
-      <section id="otherFiles" aria-labelledby="otherFilesHeading">
-        <div class="section-head">
-          <h2 id="otherFilesHeading"></h2>
-        </div>
-        <div class="issue-grid" id="otherFilesGrid"></div>
-      </section>
     </section>
 
     <!-- Year: issue list -->
@@ -1274,17 +1266,12 @@
           ["mn1931_1-alt.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YZAUAB5Y"],
           ["mn1931/mn1931_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gcYhTZxQ"]
         ]
-      },
-      "otherFiles": [
-          ["first-issue-cover.jpg", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oBh2SLoA"],
-          ["index.html", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cIJUAZRI"],
-          ["nasreddin-logo.jpg", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lAhG0BLR"]
-      ]
+      }
     }
   </script>
   <script>
     // Explicit [archive path, MEGA file link] pairs. No filenames are guessed.
-    const { years: ARCHIVE, otherFiles: OTHER_FILES } = JSON.parse(document.getElementById("archiveFiles").textContent);
+    const { years: ARCHIVE } = JSON.parse(document.getElementById("archiveFiles").textContent);
     const YEARS = Object.keys(ARCHIVE);
     const TOTAL_ISSUES = YEARS.reduce((sum, y) => sum + ARCHIVE[y].length, 0);
 
@@ -1311,7 +1298,6 @@
         totalIssues: "{count} issues total",
         span: "1906–1931",
         openMega: "Open on MEGA",
-        otherFiles: "Other archive files",
         alternate: "alternate scan",
         backHome: "All years",
         backYear: "Back to year",
@@ -1335,7 +1321,6 @@
         totalIssues: "Toplam {count} sayı",
         span: "1906–1931",
         openMega: "MEGA’da aç",
-        otherFiles: "Diğer arşiv dosyaları",
         alternate: "alternatif tarama",
         backHome: "Tüm yıllar",
         backYear: "Yıla dön",
@@ -1359,7 +1344,6 @@
         totalIssues: "Cəmi {count} nömrə",
         span: "1906–1931",
         openMega: "MEGA-da aç",
-        otherFiles: "Digər arxiv faylları",
         alternate: "alternativ skan",
         backHome: "Bütün illər",
         backYear: "İlə qayıt",
@@ -1383,7 +1367,6 @@
         totalIssues: "جمعی {count} نومره",
         span: "۱۹۰۶–۱۹۳۱",
         openMega: "مئگادا آچ",
-        otherFiles: "باشقا فایللار",
         alternate: "باشقا نۆسخه",
         backHome: "بوتون ایللر",
         backYear: "ایله قاییت",
@@ -1407,7 +1390,6 @@
         totalIssues: "در مجموع {count} شماره",
         span: "۱۹۰۶–۱۹۳۱",
         openMega: "باز کردن در مگا",
-        otherFiles: "فایل‌های دیگر آرشیو",
         alternate: "اسکن دیگر",
         backHome: "همهٔ سال‌ها",
         backYear: "بازگشت به سال",
@@ -1479,7 +1461,6 @@
       document.getElementById("siteSubtitle").textContent = t("subtitle");
       document.getElementById("siteIntro").textContent = t("intro");
       document.getElementById("yearsHeading").textContent = t("yearsHeading");
-      document.getElementById("otherFilesHeading").textContent = t("otherFiles");
       document.getElementById("siteFooter").textContent = t("footer");
       document.getElementById("siteStats").innerHTML =
         "<span>" + t("span") + "</span>" +
@@ -1591,9 +1572,6 @@
         btn.addEventListener("click", () => goYear(year));
         grid.appendChild(btn);
       });
-      document.getElementById("otherFilesGrid").replaceChildren(
-        ...OTHER_FILES.map(([path, url]) => fileCard({ path, url }))
-      );
     }
 
     function renderYear() {
@@ -1625,15 +1603,13 @@
       card.className = "issue-card";
       const meta = document.createElement("div");
       meta.className = "meta";
-      if (year) {
-        const title = document.createElement("a");
-        title.className = "title";
-        title.textContent = issueLabel(item);
-        title.href = "#/" + state.lang + "/year/" + year + "/issue/" + encodeURIComponent(item.file);
-        meta.appendChild(title);
-      }
+      const title = document.createElement("a");
+      title.className = "title";
+      title.textContent = issueLabel(item);
+      title.href = "#/" + state.lang + "/year/" + year + "/issue/" + encodeURIComponent(item.file);
+      meta.appendChild(title);
       const path = document.createElement("bdi");
-      path.className = year ? "fname" : "title";
+      path.className = "fname";
       path.textContent = item.path;
       meta.appendChild(path);
 
