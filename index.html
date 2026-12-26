@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Complete Nasreddin Journal Archive (1906~1931)</title>
+  <meta name="description" content="Browse, preview, and download the complete Molla Nasreddin (Molla Nəsrəddin) magazine archive, 1906–1931." />
+  <style>
+    :root {
+      --parchment: #f3e6c8;
+      --parchment-deep: #e8d4a8;
+      --parchment-dark: #d4bc8a;
+      --ink: #2c1a0e;
+      --ink-soft: #5a3d28;
+      --ink-muted: #7a5a3a;
+      --accent: #8b3a1f;
+      --accent-hover: #a84828;
+      --gold: #b8860b;
+      --border: #c4a574;
+      --shadow: rgba(60, 35, 15, 0.18);
+      --card: #faf0d8;
+      --card-hover: #fff6e0;
+      --paper-line: rgba(139, 90, 43, 0.12);
+      --header-bg: linear-gradient(180deg, #ebe0c0 0%, #f3e6c8 100%);
+      --radius: 10px;
+      --font: "Georgia", "Times New Roman", "Noto Naskh Arabic", "Noto Sans Arabic", serif;
+      --font-ui: "Segoe UI", "Tahoma", "Noto Sans", "Noto Naskh Arabic", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background-color: #c9b48a;
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(255, 245, 210, 0.55) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(180, 140, 80, 0.25) 0%, transparent 45%),
+        linear-gradient(180deg, #d9c49a 0%, #c9b48a 40%, #bba57a 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+
+    /* Language bar */
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-family: var(--font-ui);
+    }
+
+    .lang-bar button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-soft);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .lang-bar button:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .lang-bar button.active {
+      background: var(--accent);
+      color: #faf0d8;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Header */
+    header.hero {
+      background: var(--header-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px var(--shadow);
+      padding: 1.75rem 1.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(139, 90, 43, 0.22);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .logo-wrap img {
+      width: min(220px, 55vw);
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px var(--shadow);
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.35rem, 3.5vw, 1.95rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+    }
+
+    .hero .subtitle {
+      color: var(--accent);
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero .intro {
+      max-width: 48rem;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      text-align: justify;
+      text-align-last: center;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      justify-content: center;
+      margin-top: 1.1rem;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .stats span {
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Views */
+    .view { display: none; margin-top: 1.5rem; }
+    .view.active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      color: var(--ink);
+      flex: 1 1 auto;
+    }
+
+    #otherFiles { margin-top: 1.5rem; }
+
+    .mega-hint {
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #faf0d8;
+      border-color: #6e2e18;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* Year tiles */
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .year-tile {
+      appearance: none;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(165deg, #fff8e6 0%, var(--parchment) 45%, var(--parchment-deep) 100%);
+      border-radius: 12px;
+      padding: 1.15rem 0.75rem 1rem;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 14px var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      color: var(--ink);
+      font-family: var(--font);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .year-tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      opacity: 0.85;
+    }
+
+    .year-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .year-tile:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .year-tile .y {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .year-tile .c {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Issue list */
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .issue-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: 0 3px 10px var(--shadow);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .issue-card:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .issue-card .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .issue-card .title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .issue-card a.title:hover { color: var(--accent); }
+
+    .issue-card .fname {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .issue-card .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .issue-card .actions .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 7rem;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.65rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      padding: 1rem;
+      border-top: 1px solid rgba(90, 61, 40, 0.25);
+    }
+
+    footer a {
+      color: var(--ink);
+    }
+
+    /* RTL */
+    html[dir="rtl"] .hero .intro {
+      text-align: justify;
+      text-align-last: center;
+    }
+
+    html[dir="rtl"] .hero h1 { letter-spacing: normal; }
+
+    /* Breadcrumb */
+    .crumb {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .crumb a:hover { text-decoration: underline; }
+
+    .crumb .sep { margin: 0 0.35rem; opacity: 0.6; }
+
+    /* Empty / loading */
+    .empty {
+      text-align: center;
+      padding: 2rem;
+      color: var(--ink-muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 0.85rem 0.75rem 2rem; }
+      .hero { padding: 1.25rem 1rem; }
+      .year-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.65rem; }
+      .year-tile .y { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language"></div>
+
+    <header class="hero">
+      <div class="logo-wrap">
+        <img src="nasreddin-logo.jpg" alt="Molla Nasreddin" width="2397" height="854" />
+      </div>
+      <h1 id="siteTitle">The Complete Nasreddin Journal Archive (1906~1931)</h1>
+      <p class="subtitle" id="siteSubtitle"></p>
+      <p class="intro" id="siteIntro"></p>
+      <div class="stats" id="siteStats"></div>
+      <noscript>
+        <p><a href="https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA">Browse the archive on MEGA</a></p>
+      </noscript>
+    </header>
+
+    <!-- Home: year tiles -->
+    <section class="view active" id="viewHome" aria-labelledby="yearsHeading">
+      <div class="section-head">
+        <h2 id="yearsHeading"></h2>
+      </div>
+      <div class="year-grid" id="yearGrid"></div>
+      <section id="otherFiles" aria-labelledby="otherFilesHeading">
+        <div class="section-head">
+          <h2 id="otherFilesHeading"></h2>
+        </div>
+        <div class="issue-grid" id="otherFilesGrid"></div>
+      </section>
+    </section>
+
+    <!-- Year: issue list -->
+    <section class="view" id="viewYear" aria-labelledby="yearHeading">
+      <nav class="crumb" id="yearCrumb"></nav>
+      <div class="section-head">
+        <button type="button" class="btn btn-ghost" id="backHome">←</button>
+        <h2 id="yearHeading"></h2>
+      </div>
+      <p class="mega-hint" id="yearHint"></p>
+      <div class="issue-grid" id="issueGrid"></div>
+    </section>
+
+    <!-- Issue details (shareable from the original issue URL) -->
+    <section class="view" id="viewPreview" aria-labelledby="previewHeading">
+      <nav class="crumb" id="previewCrumb"></nav>
+      <div class="section-head">
+        <button type="button" class="btn btn-ghost" id="backYear">←</button>
+        <h2 id="previewHeading"></h2>
+      </div>
+      <div class="issue-card">
+        <p class="fname"><bdi id="previewFname"></bdi></p>
+        <p class="mega-hint" id="previewHint"></p>
+        <div class="actions">
+          <a class="btn btn-primary" id="previewMegaBtn" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </section>
+
+    <footer><p id="siteFooter"></p> <a target="_blank" rel="noopener" href="https://arazgray.com/">Araz Gray</a></footer>
+  </div>
+
+  <script type="application/json" id="archiveFiles">
+    {
+      "years": {
+        "1906": [
+          ["mn1906/mn1906_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1FIBlLoA"],
+          ["mn1906/mn1906_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lJQnFBJL"],
+          ["mn1906/mn1906_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sNRRUZDB"],
+          ["mn1906/mn1906_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FcITQZKb"],
+          ["mn1906/mn1906_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BFQXCBJK"],
+          ["mn1906/mn1906_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0VAFEZTQ"],
+          ["mn1906/mn1906_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/INYRULDb"],
+          ["mn1906/mn1906_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZEJFiLQI"],
+          ["mn1906/mn1906_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sAAVRJpL"],
+          ["mn1906/mn1906_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AJQRhRLY"],
+          ["mn1906/mn1906_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IEZlAJjY"],
+          ["mn1906/mn1906_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RQJjXLBS"],
+          ["mn1906/mn1906_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IBZj2JDQ"],
+          ["mn1906/mn1906_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UJJniRpI"],
+          ["mn1906/mn1906_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oMY3ULjT"],
+          ["mn1906/mn1906_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BdQBWZ7I"],
+          ["mn1906/mn1906_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QJZRQDwC"],
+          ["mn1906/mn1906_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1JI1DboB"],
+          ["mn1906/mn1906_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oJZnFBLK"],
+          ["mn1906/mn1906_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JZABkZJL"],
+          ["mn1906/mn1906_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8MQDBTCL"],
+          ["mn1906/mn1906_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gIQRzLJA"],
+          ["mn1906/mn1906_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BdJFFLwZ"],
+          ["mn1906/mn1906_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JVAh2R4I"],
+          ["mn1906/mn1906_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AMQ3GLCD"],
+          ["mn1906/mn1906_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1EQXgTgY"],
+          ["mn1906/mn1906_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VQQlFJzS"],
+          ["mn1906/mn1906_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gZRXDD4Q"],
+          ["mn1906/mn1906_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8dJF0TZb"],
+          ["mn1906/mn1906_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MAIXybaI"],
+          ["mn1906/mn1906_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cRIVAb6T"],
+          ["mn1906/mn1906_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kRJBGBbB"],
+          ["mn1906/mn1906_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MVYhRDTD"],
+          ["mn1906/mn1906_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oMRTWDha"],
+          ["mn1906/mn1906_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pdRHUDAY"],
+          ["mn1906/mn1906_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YFRlRZqT"],
+          ["mn1906/mn1906_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FdBFjZBB"],
+          ["mn1906/mn1906_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UYBhVZZD"],
+          ["mn1906/mn1906_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pIYB1LgR"]
+        ],
+        "1907": [
+          ["mn1907/mn1907_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QEZVxRBZ"],
+          ["mn1907/mn1907_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IFRjAbwC"],
+          ["mn1907/mn1907_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VNYBCRBS"],
+          ["mn1907/mn1907_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JRB3mZ7J"],
+          ["mn1907/mn1907_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oQJnXJpQ"],
+          ["mn1907/mn1907_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JFAlCJoL"],
+          ["mn1907/mn1907_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FFRliL7J"],
+          ["mn1907/mn1907_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0VRhwTTQ"],
+          ["mn1907/mn1907_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5ZYzjJDC"],
+          ["mn1907/mn1907_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EAABTRYT"],
+          ["mn1907/mn1907_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AdAj2TKL"],
+          ["mn1907/mn1907_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5AZTxJ6Z"],
+          ["mn1907/mn1907_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lEB12D4Z"],
+          ["mn1907/mn1907_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MIBDybIY"],
+          ["mn1907/mn1907_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9BIlgbjR"],
+          ["mn1907/mn1907_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xYYh1ZDY"],
+          ["mn1907/mn1907_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9YYlBbDA"],
+          ["mn1907/mn1907_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QRJTzTbD"],
+          ["mn1907/mn1907_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0FYDBbbB"],
+          ["mn1907/mn1907_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cFJDBBJK"],
+          ["mn1907/mn1907_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pARhxbjb"],
+          ["mn1907/mn1907_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/odIjALZS"],
+          ["mn1907/mn1907_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5UI1XDCB"],
+          ["mn1907/mn1907_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xZRTyTQT"],
+          ["mn1907/mn1907_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VYZXBBZb"],
+          ["mn1907/mn1907_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QJYByLrJ"],
+          ["mn1907/mn1907_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xZAlUR5B"],
+          ["mn1907/mn1907_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kcJHyTgB"],
+          ["mn1907/mn1907_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EIZjlRbT"],
+          ["mn1907/mn1907_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wEZh3bCC"],
+          ["mn1907/mn1907_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gUITTD6D"],
+          ["mn1907/mn1907_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UcRHzbTA"],
+          ["mn1907/mn1907_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MMYFwBiL"],
+          ["mn1907/mn1907_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tMRD3T7A"],
+          ["mn1907/mn1907_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hdRnlTLJ"],
+          ["mn1907/mn1907_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZcJhQTJZ"],
+          ["mn1907/mn1907_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BVIj3TYZ"],
+          ["mn1907/mn1907_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZFYRhDAa"],
+          ["mn1907/mn1907_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wJYFwDQT"],
+          ["mn1907/mn1907_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wBQXlT4R"],
+          ["mn1907/mn1907_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VZAlkDZJ"],
+          ["mn1907/mn1907_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ocBTyDoL"],
+          ["mn1907/mn1907_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NVRRmLRS"],
+          ["mn1907/mn1907_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UIQl0JRD"],
+          ["mn1907/mn1907_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xYQXibAB"],
+          ["mn1907/mn1907_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EIRD1RqB"],
+          ["mn1907/mn1907_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lNIDCJDY"],
+          ["mn1907/mn1907_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1MAx0DCY"],
+          ["mn1907/mn1907_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RUIRQBZQ"]
+        ],
+        "1908": [
+          ["mn1908/mn1908_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RMRDSLLC"],
+          ["mn1908/mn1908_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YQJlQRjb"],
+          ["mn1908/mn1908_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0ZADnBDZ"],
+          ["mn1908/mn1908_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YFYFnbSC"],
+          ["mn1908/mn1908_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EJRXULqY"],
+          ["mn1908/mn1908_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0EJxTDZZ"],
+          ["mn1908/mn1908_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FZYDHTAZ"],
+          ["mn1908/mn1908_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VFAjzRwa"],
+          ["mn1908/mn1908_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MIQH2Rbb"],
+          ["mn1908/mn1908_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cIB3zRwB"],
+          ["mn1908/mn1908_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MFRDiRyb"],
+          ["mn1908/mn1908_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wIATWRRa"],
+          ["mn1908/mn1908_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZQRXTDLC"],
+          ["mn1908/mn1908_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xEBXnDCK"],
+          ["mn1908/mn1908_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tQJHCTbL"],
+          ["mn1908/mn1908_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VEJjwbqB"],
+          ["mn1908/mn1908_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oVAnXTxJ"],
+          ["mn1908/mn1908_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9ARhnbTR"],
+          ["mn1908/mn1908_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QBZHmR5Z"],
+          ["mn1908/mn1908_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0MZXlTJI"],
+          ["mn1908/mn1908_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4YQDhZ7D"],
+          ["mn1908/mn1908_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/odQxlLrQ"],
+          ["mn1908/mn1908_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MYYhUTDT"],
+          ["mn1908/mn1908_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dQJn3DpZ"],
+          ["mn1908/mn1908_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MdAlGBpT"],
+          ["mn1908/mn1908_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MRA3WJhK"],
+          ["mn1908/mn1908_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tVBn2ZQI"],
+          ["mn1908/mn1908_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wAAzRTzT"],
+          ["mn1908/mn1908_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oMQVwZgB"],
+          ["mn1908/mn1908_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZYZngJiD"],
+          ["mn1908/mn1908_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kEA3CZQY"],
+          ["mn1908/mn1908_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QZYRUTgY"],
+          ["mn1908/mn1908_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tAIRCJyD"],
+          ["mn1908/mn1908_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lVJ1RLAA"],
+          ["mn1908/mn1908_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kIAF2bbb"],
+          ["mn1908/mn1908_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MJJxjDLS"],
+          ["mn1908/mn1908_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9VIDwZzT"],
+          ["mn1908/mn1908_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gdAlSDba"],
+          ["mn1908/mn1908_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1RBDkJ4a"],
+          ["mn1908/mn1908_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AdBV2TAL"],
+          ["mn1908/mn1908_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dYRXFbwD"],
+          ["mn1908/mn1908_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IYQzQDIa"],
+          ["mn1908/mn1908_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0NAlFZ7Z"],
+          ["mn1908/mn1908_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4YQV0TQK"],
+          ["mn1908/mn1908_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oVIjmRoZ"],
+          ["mn1908/mn1908_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8RB1kRAY"],
+          ["mn1908/mn1908_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FVABETCA"],
+          ["mn1908/mn1908_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AIZllJJC"],
+          ["mn1908/mn1908_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EZZl1LZb"],
+          ["mn1908/mn1908_50.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wQBRXR4T"],
+          ["mn1908/mn1908_51.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1YIHiLRa"],
+          ["mn1908/mn1908_52.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8dZjiTAQ"]
+        ],
+        "1909": [
+          ["mn1909/mn1909_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sQQxQZSJ"],
+          ["mn1909/mn1909_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RZYTGZwZ"],
+          ["mn1909/mn1909_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5IInEDjY"],
+          ["mn1909/mn1909_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VcBBGbKA"],
+          ["mn1909/mn1909_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hdRxxTTT"],
+          ["mn1909/mn1909_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5QB30DKL"],
+          ["mn1909/mn1909_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hMIVDLrA"],
+          ["mn1909/mn1909_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RBJnDTAQ"],
+          ["mn1909/mn1909_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QBZX2BDD"],
+          ["mn1909/mn1909_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NVQFFTIC"],
+          ["mn1909/mn1909_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pQARjZ7a"],
+          ["mn1909/mn1909_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VcRzjBKQ"],
+          ["mn1909/mn1909_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8UAhhb5J"],
+          ["mn1909/mn1909_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lcRFyR6B"],
+          ["mn1909/mn1909_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oQRXUZYK"],
+          ["mn1909/mn1909_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dNYz3R4R"],
+          ["mn1909/mn1909_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FABjgBKa"],
+          ["mn1909/mn1909_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FcIVSDob"],
+          ["mn1909/mn1909_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lVAFSZpR"],
+          ["mn1909/mn1909_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UQIxjLyC"],
+          ["mn1909/mn1909_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZdQXkBbI"],
+          ["mn1909/mn1909_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wYZRxDaT"],
+          ["mn1909/mn1909_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EQBDDJjB"],
+          ["mn1909/mn1909_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sNRjhLoI"],
+          ["mn1909/mn1909_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/URYjlLZY"],
+          ["mn1909/mn1909_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gIIl2B5J"],
+          ["mn1909/mn1909_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sEQDnTCa"],
+          ["mn1909/mn1909_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JYIVHL7B"],
+          ["mn1909/mn1909_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BYJxkTpL"],
+          ["mn1909/mn1909_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lcYR3ZCD"],
+          ["mn1909/mn1909_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9EJHkBCB"],
+          ["mn1909/mn1909_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gUYnhBYS"],
+          ["mn1909/mn1909_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1EZngR4a"],
+          ["mn1909/mn1909_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cAYhXR4S"],
+          ["mn1909/mn1909_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IERRWDbL"],
+          ["mn1909/mn1909_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ENYjzZST"],
+          ["mn1909/mn1909_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RVQFRZjQ"],
+          ["mn1909/mn1909_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YJBRSBwb"],
+          ["mn1909/mn1909_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gEZ1TRoa"],
+          ["mn1909/mn1909_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AJAlBTJA"],
+          ["mn1909/mn1909_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9UIhjbpZ"],
+          ["mn1909/mn1909_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YERXiBhJ"],
+          ["mn1909/mn1909_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IcIXEJ4a"],
+          ["mn1909/mn1909_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1MI1ST6a"],
+          ["mn1909/mn1909_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VAQTyJrI"],
+          ["mn1909/mn1909_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1cBnjTaA"],
+          ["mn1909/mn1909_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cFADzBqC"],
+          ["mn1909/mn1909_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JVBBQLTS"],
+          ["mn1909/mn1909_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QMZ3XLia"],
+          ["mn1909/mn1909_50.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JQQzRJSC"],
+          ["mn1909/mn1909_51.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RdAxwRia"],
+          ["mn1909/mn1909_52.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tBBhgJhT"]
+        ],
+        "1910": [
+          ["mn1910/mn1910_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hBBDALrB"],
+          ["mn1910/mn1910_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4ERRwJrT"],
+          ["mn1910/mn1910_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MQQDRLiZ"],
+          ["mn1910/mn1910_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kBAzEBxZ"],
+          ["mn1910/mn1910_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pQRjnbZS"],
+          ["mn1910/mn1910_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EZBBWTLQ"],
+          ["mn1910/mn1910_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NIQDGDzQ"],
+          ["mn1910/mn1910_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wJIVULxR"],
+          ["mn1910/mn1910_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xNABlbpR"],
+          ["mn1910/mn1910_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9FAhzLBB"],
+          ["mn1910/mn1910_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kcZTgJaT"],
+          ["mn1910/mn1910_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kMRzXBLC"],
+          ["mn1910/mn1910_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gEQnRZyQ"],
+          ["mn1910/mn1910_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9EBTUDLT"],
+          ["mn1910/mn1910_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cZZBDDJB"],
+          ["mn1910/mn1910_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BEAh0B4A"],
+          ["mn1910/mn1910_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xMJ33ZhB"],
+          ["mn1910/mn1910_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EJJz0LzK"],
+          ["mn1910/mn1910_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wFAT3R6Y"],
+          ["mn1910/mn1910_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xcJVGRxZ"],
+          ["mn1910/mn1910_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AAB1RDoD"],
+          ["mn1910/mn1910_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gEIlETDJ"],
+          ["mn1910/mn1910_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JYRFSZiT"],
+          ["mn1910/mn1910_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZAZRSZTA"],
+          ["mn1910/mn1910_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RNYBBZwJ"],
+          ["mn1910/mn1910_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RNBFWJIR"],
+          ["mn1910/mn1910_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tNZFUZwL"],
+          ["mn1910/mn1910_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0IYTgDyQ"],
+          ["mn1910/mn1910_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZcBFVRIZ"],
+          ["mn1910/mn1910_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9YRFxbAS"],
+          ["mn1910/mn1910_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pQY3QBrJ"],
+          ["mn1910/mn1910_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tJBVGbwQ"],
+          ["mn1910/mn1910_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lEBhgRyQ"],
+          ["mn1910/mn1910_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VMZVhJKK"],
+          ["mn1910/mn1910_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kMYj3RpZ"],
+          ["mn1910/mn1910_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MUAzjDSC"],
+          ["mn1910/mn1910_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BUYxxBjJ"],
+          ["mn1910/mn1910_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZUZXhRzA"],
+          ["mn1910/mn1910_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RIYXTbwa"],
+          ["mn1910/mn1910_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AAQH2JzC"],
+          ["mn1910/mn1910_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hBA1gJxK"],
+          ["mn1910/mn1910_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IMIh2TYC"]
+        ],
+        "1911": [
+          ["mn1911/mn1911_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sZIjSRzA"],
+          ["mn1911/mn1911_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wUIxBBwb"],
+          ["mn1911/mn1911_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IMQ12LpB"],
+          ["mn1911/mn1911_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AUZBVTxR"],
+          ["mn1911/mn1911_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RNJnBJ7L"],
+          ["mn1911/mn1911_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4ZQzhJhT"],
+          ["mn1911/mn1911_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4NJVGTbZ"],
+          ["mn1911/mn1911_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ANQBURCQ"],
+          ["mn1911/mn1911_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0UYDRZQR"],
+          ["mn1911/mn1911_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oVJFXJqT"],
+          ["mn1911/mn1911_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4cYjyDiY"],
+          ["mn1911/mn1911_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tcAnhTwC"],
+          ["mn1911/mn1911_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UQQF3RAA"],
+          ["mn1911/mn1911_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oUBX0BiK"],
+          ["mn1911/mn1911_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/McZTTRgK"],
+          ["mn1911/mn1911_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lNR3xbgB"],
+          ["mn1911/mn1911_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sFQHUL6L"],
+          ["mn1911/mn1911_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tIJFXBKC"],
+          ["mn1911/mn1911_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gBZ1EJrY"],
+          ["mn1911/mn1911_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0IBhxJiQ"],
+          ["mn1911/mn1911_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hVYH2JSR"],
+          ["mn1911/mn1911_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gMYBDJhI"],
+          ["mn1911/mn1911_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RBAHmBzB"],
+          ["mn1911/mn1911_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/INZn2BpB"],
+          ["mn1911/mn1911_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oMY3yR5A"],
+          ["mn1911/mn1911_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kZJnUTgL"],
+          ["mn1911/mn1911_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xZIBAZqD"],
+          ["mn1911/mn1911_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YFQzwZ6a"],
+          ["mn1911/mn1911_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oVID2D7K"],
+          ["mn1911/mn1911_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1EJjXDzC"],
+          ["mn1911/mn1911_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wFYBBBwY"],
+          ["mn1911/mn1911_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8EZh2ZRB"],
+          ["mn1911/mn1911_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kRQRgZrI"],
+          ["mn1911/mn1911_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FYInDZDD"],
+          ["mn1911/mn1911_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pMYhgTTJ"],
+          ["mn1911/mn1911_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BZBlXTKT"],
+          ["mn1911/mn1911_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JJA3GD5L"],
+          ["mn1911/mn1911_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RRYz2B5C"],
+          ["mn1911/mn1911_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MdITATaA"],
+          ["mn1911/mn1911_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8MZDGLxA"],
+          ["mn1911/mn1911_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dYIFkJRa"],
+          ["mn1911/mn1911_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pIZ31JKY"],
+          ["mn1911/mn1911_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pYJDQRjJ"],
+          ["mn1911/mn1911_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tMAFxRrI"],
+          ["mn1911/mn1911_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tVJlHbzY"],
+          ["mn1911/mn1911_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tJZXwBCQ"],
+          ["mn1911/mn1911_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tIAXiT5C"]
+        ],
+        "1912": [
+          ["mn1912/mn1912_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wcZTERIB"],
+          ["mn1912/mn1912_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kFRR1b6Y"],
+          ["mn1912/mn1912_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cZIxXZiA"],
+          ["mn1912/mn1912_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1dZ1ATxK"],
+          ["mn1912/mn1912_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oNBBRLbC"],
+          ["mn1912/mn1912_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lYJHSZba"],
+          ["mn1912/mn1912_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JQZn3LyQ"],
+          ["mn1912/mn1912_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gQRBABKT"],
+          ["mn1912/mn1912_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VMIxwTBD"]
+        ],
+        "1913": [
+          ["mn1913/mn1913_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dRAFgJIK"],
+          ["mn1913/mn1913_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MYBlXLSJ"],
+          ["mn1913/mn1913_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xIYHnLiD"],
+          ["mn1913/mn1913_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NdRhzDKB"],
+          ["mn1913/mn1913_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UNJxAZYC"],
+          ["mn1913/mn1913_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0FIlHJyR"],
+          ["mn1913/mn1913_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QIBXXJLJ"],
+          ["mn1913/mn1913_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NAQzARYZ"],
+          ["mn1913/mn1913_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MIJz1DTa"],
+          ["mn1913/mn1913_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4NR1mZBa"],
+          ["mn1913/mn1913_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RcITUDgJ"],
+          ["mn1913/mn1913_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MNIHwLIR"],
+          ["mn1913/mn1913_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/INZzgDgb"],
+          ["mn1913/mn1913_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MUBBnDLK"],
+          ["mn1913/mn1913_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xJBj3DqJ"],
+          ["mn1913/mn1913_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kdJB0LxL"],
+          ["mn1913/mn1913_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AcRViDAY"],
+          ["mn1913/mn1913_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dEAnGR6a"],
+          ["mn1913/mn1913_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JcZjWZAI"],
+          ["mn1913/mn1913_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4EA3SbiI"],
+          ["mn1913/mn1913_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EcZjWLqa"],
+          ["mn1913/mn1913_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0dQRmDDB"],
+          ["mn1913/mn1913_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EZAXiTJR"],
+          ["mn1913/mn1913_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EMRRxbJA"],
+          ["mn1913/mn1913_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8ZABAJSJ"],
+          ["mn1913/mn1913_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JNY3FR7K"],
+          ["mn1913/mn1913_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dJRD1BZa"],
+          ["mn1913/mn1913_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tdAlCRxJ"],
+          ["mn1913/mn1913_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NNBxQbSQ"]
+        ],
+        "1914": [
+          ["mn1914/mn1914_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NMIB2RYJ"],
+          ["mn1914/mn1914_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VJYX2bSA"],
+          ["mn1914/mn1914_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YMJVHLYL"],
+          ["mn1914/mn1914_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RYJBCDzI"],
+          ["mn1914/mn1914_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZFR32LDL"],
+          ["mn1914/mn1914_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4dI1iLgJ"],
+          ["mn1914/mn1914_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8NJXCBxK"],
+          ["mn1914/mn1914_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dMJDiLKC"],
+          ["mn1914/mn1914_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0dIFXbDa"],
+          ["mn1914/mn1914_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AFYV1ZjI"],
+          ["mn1914/mn1914_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lUIx3bLT"],
+          ["mn1914/mn1914_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RMYXVBKZ"],
+          ["mn1914/mn1914_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xNJxDLKI"],
+          ["mn1914/mn1914_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QdZhnbjJ"],
+          ["mn1914/mn1914_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hYYB3B4T"],
+          ["mn1914/mn1914_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FdQzBBLS"],
+          ["mn1914/mn1914_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lZR1BBZK"],
+          ["mn1914/mn1914_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8IQ3HTBK"],
+          ["mn1914/mn1914_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8MBnRRTT"],
+          ["mn1914/mn1914_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NNIThDJB"],
+          ["mn1914/mn1914_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AIYxiBjb"],
+          ["mn1914/mn1914_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YZQHjD6Z"],
+          ["mn1914/mn1914_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MBJjSZjL"],
+          ["mn1914/mn1914_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tMI1jR4I"],
+          ["mn1914/mn1914_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YJQn3b7S"]
+        ],
+        "1917": [
+          ["mn1917/mn1917_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xUJXnZKS"],
+          ["mn1917/mn1917_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xVIFwJ5K"],
+          ["mn1917/mn1917_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9UJDUBTJ"],
+          ["mn1917/mn1917_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NMAziL6Y"],
+          ["mn1917/mn1917_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FMAThDzD"],
+          ["mn1917/mn1917_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/INZnTDYA"],
+          ["mn1917/mn1917_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8ARx3RQJ"],
+          ["mn1917/mn1917_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5RQlAZ6S"],
+          ["mn1917/mn1917_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xIYFUbpC"],
+          ["mn1917/mn1917_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oQAnDboI"],
+          ["mn1917/mn1917_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZVIxxTLR"],
+          ["mn1917/mn1917_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UYIBgBYT"],
+          ["mn1917/mn1917_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YQJhXbpS"],
+          ["mn1917/mn1917_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pMQnFDTJ"],
+          ["mn1917/mn1917_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kIIhFZRA"],
+          ["mn1917/mn1917_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oBRXUDTB"],
+          ["mn1917/mn1917_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IZJnlBDB"],
+          ["mn1917/mn1917_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pMJBhJbC"],
+          ["mn1917/mn1917_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9VRHmRCR"],
+          ["mn1917/mn1917_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hQRXnb6Z"],
+          ["mn1917/mn1917_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FIYljRSS"],
+          ["mn1917/mn1917_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NBQ1VTAQ"],
+          ["mn1917/mn1917_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AQZhyBQB"],
+          ["mn1917/mn1917_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZVYTiZLA"],
+          ["mn1917/mn1917_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FQAV1BrT"],
+          ["mn1917/mn1917_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wdBDFTiQ"]
+        ],
+        "1921": [
+          ["mn1921/mn1921_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cdBFyR6B"],
+          ["mn1921/mn1921_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xdZFnLYI"],
+          ["mn1921/mn1921_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UJYlnTJI"],
+          ["mn1921/mn1921_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QRAVWLYL"],
+          ["mn1921/mn1921_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hNRnSLoa"],
+          ["mn1921/mn1921_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ENR1yLwZ"],
+          ["mn1921/mn1921_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oJYVETgI"],
+          ["mn1921/mn1921_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1IBTTb6K"]
+        ],
+        "1922": [
+          ["mn1922/mn1922_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EFYXjD6T"],
+          ["mn1922/mn1922_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/McQHlD5Z"],
+          ["mn1922/mn1922_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AZZlQJwK"],
+          ["mn1922/mn1922_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9cRHxZCb"],
+          ["mn1922/mn1922_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xZARCbha"],
+          ["mn1922/mn1922_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dRZVjBrR"],
+          ["mn1922/mn1922_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/odJnmbKQ"],
+          ["mn1922/mn1922_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QEAHTDxQ"]
+        ],
+        "1923": [
+          ["mn1923/mn1923_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZAJxXRgS"],
+          ["mn1923/mn1923_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UNRn2LJb"],
+          ["mn1923/mn1923_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wZZVSR4B"],
+          ["mn1923/mn1923_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xIBB2TCB"],
+          ["mn1923/mn1923_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1dYHXLoB"],
+          ["mn1923/mn1923_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5dZlxZQS"],
+          ["mn1923/mn1923_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5BRRzBRT"],
+          ["mn1923/mn1923_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tVYDELDa"],
+          ["mn1923/mn1923_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1VRHwJLD"],
+          ["mn1923/mn1923_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NURx2DQA"],
+          ["mn1923/mn1923_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9JRlnJrR"],
+          ["mn1923/mn1923_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4YAHVTxJ"],
+          ["mn1923/mn1923_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MMQ3VRwY"],
+          ["mn1923/mn1923_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sBJh1ZbR"],
+          ["mn1923/mn1923_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ocI1wDbQ"],
+          ["mn1923/mn1923_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ENJXwB7T"],
+          ["mn1923/mn1923_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wNI13DwS"],
+          ["mn1923/mn1923_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lZQnBb7J"],
+          ["mn1923/mn1923_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YNYRBTgQ"],
+          ["mn1923/mn1923_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hUAF3Bzb"],
+          ["mn1923/mn1923_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oBQ3RBJa"],
+          ["mn1923/mn1923_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JQAxiLQb"],
+          ["mn1923/mn1923_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IYZzzBzB"],
+          ["mn1923/mn1923_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JAZVCTzD"],
+          ["mn1923/mn1923_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pAQH1B5Y"],
+          ["mn1923/mn1923_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kRYFQbrY"],
+          ["mn1923/mn1923_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dFRh1L5Z"],
+          ["mn1923/mn1923_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lAZnTZQC"],
+          ["mn1923/mn1923_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VIQh3DAb"],
+          ["mn1923/mn1923_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8MJ1WTpa"],
+          ["mn1923/mn1923_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hZYVmBIR"],
+          ["mn1923/mn1923_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JVIFAJSJ"],
+          ["mn1923/mn1923_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cYRBWBqK"],
+          ["mn1923/mn1923_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZVJBmBDQ"],
+          ["mn1923/mn1923_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RAQ1HTSa"],
+          ["mn1923/mn1923_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FFZlFLhC"],
+          ["mn1923/mn1923_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0YA31Tjb"],
+          ["mn1923/mn1923_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/odZh1LqR"],
+          ["mn1923/mn1923_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AdQHnLTB"],
+          ["mn1923/mn1923_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dJIRWRoa"]
+        ],
+        "1924": [
+          ["mn1924/mn1924_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VERF1LJB"],
+          ["mn1924/mn1924_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZNY3EJwJ"],
+          ["mn1924/mn1924_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pJYBlDCT"],
+          ["mn1924/mn1924_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9QAjFLhI"],
+          ["mn1924/mn1924_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JJRxWLyB"],
+          ["mn1924/mn1924_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BEZhRb5J"],
+          ["mn1924/mn1924_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gZRxjBjJ"],
+          ["mn1924/mn1924_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NUI11ZrI"],
+          ["mn1924/mn1924_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oURxhBwL"],
+          ["mn1924/mn1924_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0MRVzLCK"],
+          ["mn1924/mn1924_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lJJzSTiZ"],
+          ["mn1924/mn1924_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IUBB3LQQ"],
+          ["mn1924/mn1924_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9VADRZ7Z"],
+          ["mn1924/mn1924_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kQRFzT5T"],
+          ["mn1924/mn1924_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/URJHmRyJ"],
+          ["mn1924/mn1924_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YVRBjRrI"],
+          ["mn1924/mn1924_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oJARmTqB"],
+          ["mn1924/mn1924_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JMQBmDhZ"],
+          ["mn1924/mn1924_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4VJXiZaL"],
+          ["mn1924/mn1924_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pcRjmDJC"],
+          ["mn1924/mn1924_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VJJHEDYK"],
+          ["mn1924/mn1924_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FAARxTIY"],
+          ["mn1924/mn1924_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5ERBzBYZ"],
+          ["mn1924/mn1924_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lFZRmJyY"],
+          ["mn1924/mn1924_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BZQxRBqQ"],
+          ["mn1924/mn1924_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xNRnSRyL"],
+          ["mn1924/mn1924_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pABXiBSb"],
+          ["mn1924/mn1924_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0MBVUT5Y"],
+          ["mn1924/mn1924_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QMZXCD7J"]
+        ],
+        "1925": [
+          ["mn1925/mn1925_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YEBVVTST"],
+          ["mn1925/mn1925_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JcRRBTbS"],
+          ["mn1925/mn1925_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UQYTCLzZ"],
+          ["mn1925/mn1925_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/odQRTB4R"],
+          ["mn1925/mn1925_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dBZH1BQY"],
+          ["mn1925/mn1925_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tRI3mJTS"],
+          ["mn1925/mn1925_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IJZRkDgb"],
+          ["mn1925/mn1925_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZVAVkJqS"],
+          ["mn1925/mn1925_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dJAVEJRI"],
+          ["mn1925/mn1925_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wYAhwB5A"],
+          ["mn1925/mn1925_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EQRz0Rwb"],
+          ["mn1925/mn1925_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BFRxGTKB"],
+          ["mn1925/mn1925_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oVZzBJrY"],
+          ["mn1925/mn1925_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9IZhiThZ"],
+          ["mn1925/mn1925_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oVAxCZBJ"],
+          ["mn1925/mn1925_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0cJ1CLqb"],
+          ["mn1925/mn1925_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dIJh2bAD"],
+          ["mn1925/mn1925_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xNIRhTJJ"],
+          ["mn1925/mn1925_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lcQh3RSa"],
+          ["mn1925/mn1925_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8MRXmJ6b"],
+          ["mn1925/mn1925_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sFRjyZRL"],
+          ["mn1925/mn1925_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RRABnbpZ"],
+          ["mn1925/mn1925_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EUQT3DqY"],
+          ["mn1925/mn1925_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4QZDlTBY"],
+          ["mn1925/mn1925_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RZJj2DhT"],
+          ["mn1925/mn1925_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5FIzAJiT"],
+          ["mn1925/mn1925_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UIBBUBba"],
+          ["mn1925/mn1925_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FRJT2RoR"],
+          ["mn1925/mn1925_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dARBGZAJ"],
+          ["mn1925/mn1925_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pYZnhDII"],
+          ["mn1925/mn1925_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VVYDiRLD"],
+          ["mn1925/mn1925_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dZJX3ZSb"],
+          ["mn1925/mn1925_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oERRkRjY"],
+          ["mn1925/mn1925_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AVBh3BQR"],
+          ["mn1925/mn1925_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AdQXyRJZ"],
+          ["mn1925/mn1925_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4YZHXZZS"],
+          ["mn1925/mn1925_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RRQHlRDa"],
+          ["mn1925/mn1925_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gZIDSTQK"],
+          ["mn1925/mn1925_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gMI1SDxY"],
+          ["mn1925/mn1925_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UFJjlZqD"],
+          ["mn1925/mn1925_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gdJjyJab"],
+          ["mn1925/mn1925_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tFJDSbiA"],
+          ["mn1925/mn1925_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dBQnmRwJ"],
+          ["mn1925/mn1925_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ddZjxRSS"],
+          ["mn1925/mn1925_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YJZhBbrS"],
+          ["mn1925/mn1925_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BAAVwZbC"],
+          ["mn1925/mn1925_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YJBFHDZb"],
+          ["mn1925/mn1925_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1NIXnbyQ"],
+          ["mn1925/mn1925_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kUZjybDZ"],
+          ["mn1925/mn1925_50.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wIIDGb5a"],
+          ["mn1925/mn1925_51.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RQI3yDKK"],
+          ["mn1925/mn1925_52.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hVIxQRyT"]
+        ],
+        "1926": [
+          ["mn1926/mn1926_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NMYX2bDS"],
+          ["mn1926/mn1926_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NQQhCJpD"],
+          ["mn1926/mn1926_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BJRTxBSK"],
+          ["mn1926/mn1926_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NUQTSbrD"],
+          ["mn1926/mn1926_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QUIlCZDS"],
+          ["mn1926/mn1926_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gEAHALgI"],
+          ["mn1926/mn1926_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9IYT0LQD"],
+          ["mn1926/mn1926_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lQIjUJyI"],
+          ["mn1926/mn1926_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sZRlnL5R"],
+          ["mn1926/mn1926_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oQJ1ATiZ"],
+          ["mn1926/mn1926_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BcJVmTYQ"],
+          ["mn1926/mn1926_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hdYRDDyb"],
+          ["mn1926/mn1926_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cJQTGJZI"],
+          ["mn1926/mn1926_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9YYThb4b"],
+          ["mn1926/mn1926_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lQQHiJpD"],
+          ["mn1926/mn1926_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4JZTFZrD"],
+          ["mn1926/mn1926_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZMIlyBrY"],
+          ["mn1926/mn1926_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ERAHGRrb"],
+          ["mn1926/mn1926_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BBIHABIY"],
+          ["mn1926/mn1926_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kEZVELiD"],
+          ["mn1926/mn1926_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NBBHTDhI"],
+          ["mn1926/mn1926_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tdZHTZTY"],
+          ["mn1926/mn1926_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ddBzHJZI"],
+          ["mn1926/mn1926_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9MBRGRLT"],
+          ["mn1926/mn1926_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lAAlELga"],
+          ["mn1926/mn1926_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ddRV2TjB"],
+          ["mn1926/mn1926_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BMJ11bDT"],
+          ["mn1926/mn1926_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8FInQTrS"],
+          ["mn1926/mn1926_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xBAnVD6b"],
+          ["mn1926/mn1926_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RIRBwLDT"],
+          ["mn1926/mn1926_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FJIHALoI"],
+          ["mn1926/mn1926_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sEBVCZSK"],
+          ["mn1926/mn1926_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1dIVVLiK"],
+          ["mn1926/mn1926_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VdBhiZhA"],
+          ["mn1926/mn1926_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4UJFAJTK"],
+          ["mn1926/mn1926_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8MAnDTqa"],
+          ["mn1926/mn1926_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UdJHDbDY"],
+          ["mn1926/mn1926_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4QAlzJpZ"],
+          ["mn1926/mn1926_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ENZXFTzC"],
+          ["mn1926/mn1926_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oIQVxTLQ"],
+          ["mn1926/mn1926_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4MAXnD7J"],
+          ["mn1926/mn1926_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dZZnBD5C"],
+          ["mn1926/mn1926_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QEQliLQI"],
+          ["mn1926/mn1926_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ABIREBrC"],
+          ["mn1926/mn1926_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pUZH1LCK"],
+          ["mn1926/mn1926_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8cInhJJQ"],
+          ["mn1926/mn1926_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QZIHxBqQ"],
+          ["mn1926/mn1926_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MZR3wZpA"],
+          ["mn1926/mn1926_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wdIhwJAT"],
+          ["mn1926/mn1926_50.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gYZlWJIQ"],
+          ["mn1926/mn1926_51.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9RBzQbSa"],
+          ["mn1926/mn1926_52.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IRJHhTKC"]
+        ],
+        "1927": [
+          ["mn1927/mn1927_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YQBXFDDD"],
+          ["mn1927/mn1927_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oRBDRRDB"],
+          ["mn1927/mn1927_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4UBzyLCY"],
+          ["mn1927/mn1927_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ddIXwDYR"],
+          ["mn1927/mn1927_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QJQhQBKD"],
+          ["mn1927/mn1927_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lNAVVZST"],
+          ["mn1927/mn1927_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1RAR3ZaQ"],
+          ["mn1927/mn1927_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QQB3EBTQ"],
+          ["mn1927/mn1927_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5IRnwBpb"],
+          ["mn1927/mn1927_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hdIXUBwI"],
+          ["mn1927/mn1927_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tVZBjJTb"],
+          ["mn1927/mn1927_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hdJh2JyA"],
+          ["mn1927/mn1927_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lMAlmJpZ"],
+          ["mn1927/mn1927_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tRRVwBLA"],
+          ["mn1927/mn1927_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hRZFkDjL"],
+          ["mn1927/mn1927_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sFARCLBR"],
+          ["mn1927/mn1927_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cIAj2BDT"],
+          ["mn1927/mn1927_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AEIDFDwI"],
+          ["mn1927/mn1927_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NMAxRDSb"],
+          ["mn1927/mn1927_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sdAxQJyY"],
+          ["mn1927/mn1927_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JNZFwDhZ"],
+          ["mn1927/mn1927_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hMZl1RBA"],
+          ["mn1927/mn1927_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cAARnTKZ"],
+          ["mn1927/mn1927_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dUBBlLjS"],
+          ["mn1927/mn1927_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sRJXVDSL"],
+          ["mn1927/mn1927_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BIJnQBbK"],
+          ["mn1927/mn1927_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sdIhCTRS"],
+          ["mn1927/mn1927_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4VBRjLIb"],
+          ["mn1927/mn1927_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MBQhzBzB"],
+          ["mn1927/mn1927_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0FZ1jBjA"],
+          ["mn1927/mn1927_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kQZDDBiQ"],
+          ["mn1927/mn1927_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sNQ1RLDY"],
+          ["mn1927/mn1927_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QcJnhbxD"],
+          ["mn1927/mn1927_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xYInABSS"],
+          ["mn1927/mn1927_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hUJl2J5J"],
+          ["mn1927/mn1927_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gBYhGBzQ"],
+          ["mn1927/mn1927_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gBITxZaL"],
+          ["mn1927/mn1927_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JNIhlRgR"],
+          ["mn1927/mn1927_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4dBXWZZL"],
+          ["mn1927/mn1927_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RNIBnZZR"],
+          ["mn1927/mn1927_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8BBTiLrb"],
+          ["mn1927/mn1927_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cMJlRRRA"],
+          ["mn1927/mn1927_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0UB3EZBQ"],
+          ["mn1927/mn1927_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8NBHUBzC"],
+          ["mn1927/mn1927_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pMZ1GB6S"],
+          ["mn1927/mn1927_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RdIzlRJK"],
+          ["mn1927/mn1927_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/NNYzlZKZ"],
+          ["mn1927/mn1927_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1ZR3Ubbb"],
+          ["mn1927/mn1927_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8dJTVTBL"],
+          ["mn1927/mn1927_50.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9QRjSTQS"],
+          ["mn1927/mn1927_51.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YFAxCDaR"],
+          ["mn1927/mn1927_52.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kUJByZQb"]
+        ],
+        "1928": [
+          ["mn1928/mn1928_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UUADCLpJ"],
+          ["mn1928/mn1928_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IYAnQbRJ"],
+          ["mn1928/mn1928_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1cZDSRSA"],
+          ["mn1928/mn1928_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1MIlmLqD"],
+          ["mn1928/mn1928_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QFQDFD5R"],
+          ["mn1928/mn1928_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JNRXzBTR"],
+          ["mn1928/mn1928_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wRRFxBia"],
+          ["mn1928/mn1928_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pUJDgbpD"],
+          ["mn1928/mn1928_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IcYxwLDJ"],
+          ["mn1928/mn1928_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cJYVyJKC"],
+          ["mn1928/mn1928_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pdRjxZAZ"],
+          ["mn1928/mn1928_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EQIVQTiL"],
+          ["mn1928/mn1928_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QJJVgRzQ"],
+          ["mn1928/mn1928_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ocBzBBxK"],
+          ["mn1928/mn1928_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8NA1nDxA"],
+          ["mn1928/mn1928_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tIZFFBKK"],
+          ["mn1928/mn1928_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ldY1zRiD"],
+          ["mn1928/mn1928_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kQIHxbRZ"],
+          ["mn1928/mn1928_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/scBTxBob"],
+          ["mn1928/mn1928_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cBAVzLCb"],
+          ["mn1928/mn1928_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sdZlUBra"],
+          ["mn1928/mn1928_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gAQ1gDZb"],
+          ["mn1928/mn1928_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0IQD2DwY"],
+          ["mn1928/mn1928_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wJIByJID"],
+          ["mn1928/mn1928_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5BA3WJJY"],
+          ["mn1928/mn1928_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VJB1xJ7a"],
+          ["mn1928/mn1928_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hJAFhRqA"],
+          ["mn1928/mn1928_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pJB1wDLQ"],
+          ["mn1928/mn1928_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FQABgJiZ"],
+          ["mn1928/mn1928_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/REJHVJ6b"],
+          ["mn1928/mn1928_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MNZl0bSA"],
+          ["mn1928/mn1928_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JRIRkTCb"],
+          ["mn1928/mn1928_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YBRDHRZT"],
+          ["mn1928/mn1928_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5JQRHDCT"],
+          ["mn1928/mn1928_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gJZFjZKA"],
+          ["mn1928/mn1928_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0MBjXBhY"],
+          ["mn1928/mn1928_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tNQDlLZC"],
+          ["mn1928/mn1928_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kZZHGZqS"],
+          ["mn1928/mn1928_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EdB1mbqC"],
+          ["mn1928/mn1928_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hUZjmJ7D"],
+          ["mn1928/mn1928_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/dRAlwJiL"],
+          ["mn1928/mn1928_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lBBhDLgC"],
+          ["mn1928/mn1928_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MVYhURAQ"],
+          ["mn1928/mn1928_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5FBl2DZS"],
+          ["mn1928/mn1928_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9EBRGDxJ"],
+          ["mn1928/mn1928_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BBYnhJKC"],
+          ["mn1928/mn1928_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BAYxwTqD"],
+          ["mn1928/mn1928_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sZBHELCI"],
+          ["mn1928/mn1928_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8RYVBRJJ"],
+          ["mn1928/mn1928_50.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cAQzST5T"],
+          ["mn1928/mn1928_51.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AYQxTBoT"],
+          ["mn1928/mn1928_52.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UJB3mBiC"]
+        ],
+        "1929": [
+          ["mn1929/mn1929_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lARFQZDD"],
+          ["mn1929/mn1929_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4AZFAbgY"],
+          ["mn1929/mn1929_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lNRDTJDa"],
+          ["mn1929/mn1929_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UYJHgTbS"],
+          ["mn1929/mn1929_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/wBZl0TCQ"],
+          ["mn1929/mn1929_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FUIjiLTQ"],
+          ["mn1929/mn1929_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cRIFHDJI"],
+          ["mn1929/mn1929_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/pNAn2TKa"],
+          ["mn1929/mn1929_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RQQzURRA"],
+          ["mn1929/mn1929_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4AABwb6C"],
+          ["mn1929/mn1929_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FJIjSZ7A"],
+          ["mn1929/mn1929_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AFQzEZyD"],
+          ["mn1929/mn1929_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gEZTXZLL"],
+          ["mn1929/mn1929_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BAIHCbDC"],
+          ["mn1929/mn1929_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oNZHGL7a"],
+          ["mn1929/mn1929_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EBQ1mLZD"],
+          ["mn1929/mn1929_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MQRxRRab"],
+          ["mn1929/mn1929_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tAYD3ZKZ"],
+          ["mn1929/mn1929_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gdZxkL6S"],
+          ["mn1929/mn1929_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QFZRwRSL"],
+          ["mn1929/mn1929_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/xBBXzR7T"],
+          ["mn1929/mn1929_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MIBRlRpT"],
+          ["mn1929/mn1929_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/EAJlXRBL"],
+          ["mn1929/mn1929_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YVBFzLZT"],
+          ["mn1929/mn1929_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UEADkZYI"],
+          ["mn1929/mn1929_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tAQXBBiC"],
+          ["mn1929/mn1929_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4IAlVZoK"],
+          ["mn1929/mn1929_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RVJlFJbR"],
+          ["mn1929/mn1929_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hEBjRZDJ"],
+          ["mn1929/mn1929_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cBIFTZJY"],
+          ["mn1929/mn1929_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/UVIRzDxT"],
+          ["mn1929/mn1929_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oURTVbrS"],
+          ["mn1929/mn1929_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YBIRkJII"],
+          ["mn1929/mn1929_34.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0ZYDRbrL"],
+          ["mn1929/mn1929_35.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/hVQhBDiC"],
+          ["mn1929/mn1929_36.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FZIjBJ7Y"],
+          ["mn1929/mn1929_37.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8ZJzFZqA"],
+          ["mn1929/mn1929_38.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8RRxCLBJ"],
+          ["mn1929/mn1929_39.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/5RAxnJBS"],
+          ["mn1929/mn1929_40.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FJYxwR6B"],
+          ["mn1929/mn1929_41.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sUQDXR7A"],
+          ["mn1929/mn1929_42.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VdZThBIB"],
+          ["mn1929/mn1929_43.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QUAXiLxA"],
+          ["mn1929/mn1929_44.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4ZR3TBDS"],
+          ["mn1929/mn1929_45.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IVZHgDpA"],
+          ["mn1929/mn1929_46.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MZBRGDBZ"],
+          ["mn1929/mn1929_47.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JQQTVTza"],
+          ["mn1929/mn1929_48.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YEARVBhS"],
+          ["mn1929/mn1929_49.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AEY3Wb4Q"],
+          ["mn1929/mn1929_50.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BRIn0ZxK"],
+          ["mn1929/mn1929_51.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/IFZHnJKb"]
+        ],
+        "1930": [
+          ["mn1930/mn1930_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4ZRjRDJY"],
+          ["mn1930/mn1930_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/tdITCbDK"],
+          ["mn1930/mn1930_3.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AUIx1L7B"],
+          ["mn1930/mn1930_4.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RdRlmRQA"],
+          ["mn1930/mn1930_5.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1ZRx1DJa"],
+          ["mn1930/mn1930_6.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/VJBRCJiS"],
+          ["mn1930/mn1930_7.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9VRnzZ7I"],
+          ["mn1930/mn1930_8.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BMAHzJyJ"],
+          ["mn1930/mn1930_9.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/1NIFmLTL"],
+          ["mn1930/mn1930_10.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MEBTWbIQ"],
+          ["mn1930/mn1930_11.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/kVYHRJqJ"],
+          ["mn1930/mn1930_12.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JNY1gBjR"],
+          ["mn1930/mn1930_13.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/4JBVDJCT"],
+          ["mn1930/mn1930_14.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/0QJXGTrL"],
+          ["mn1930/mn1930_15.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/AIBRVRxC"],
+          ["mn1930/mn1930_16.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lQAHXR6a"],
+          ["mn1930/mn1930_17.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/ZYYnWJZQ"],
+          ["mn1930/mn1930_18.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oEBzwTIJ"],
+          ["mn1930/mn1930_19.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lQZFkBBD"],
+          ["mn1930/mn1930_20.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YZYDCDYb"],
+          ["mn1930/mn1930_21.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lURTyBjJ"],
+          ["mn1930/mn1930_22.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/QIRDjbCJ"],
+          ["mn1930/mn1930_23.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cVZhTZ4a"],
+          ["mn1930/mn1930_24.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cRRhnLBJ"],
+          ["mn1930/mn1930_25.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/9MJlETiS"],
+          ["mn1930/mn1930_26.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/8EA1yZQY"],
+          ["mn1930/mn1930_27.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gVRzXDja"],
+          ["mn1930/mn1930_28.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/BBI3wDbY"],
+          ["mn1930/mn1930_29.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/MUYzUToT"],
+          ["mn1930/mn1930_30.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/FIBhWByT"],
+          ["mn1930/mn1930_31.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/odYXxDKK"],
+          ["mn1930/mn1930_32.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/RVJTxJwa"],
+          ["mn1930/mn1930_33.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/sJBHRDZA"]
+        ],
+        "1931": [
+          ["mn1931/mn1931_1.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/JFIR3DgL"],
+          ["mn1931_1-alt.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/YZAUAB5Y"],
+          ["mn1931/mn1931_2.pdf", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/gcYhTZxQ"]
+        ]
+      },
+      "otherFiles": [
+          ["first-issue-cover.jpg", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/oBh2SLoA"],
+          ["index.html", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/cIJUAZRI"],
+          ["nasreddin-logo.jpg", "https://mega.nz/folder/0Jgn0TJD#iFk5-4Rd4iYlX2T2rSvkNA/file/lAhG0BLR"]
+      ]
+    }
+  </script>
+  <script>
+    // Explicit [archive path, MEGA file link] pairs. No filenames are guessed.
+    const { years: ARCHIVE, otherFiles: OTHER_FILES } = JSON.parse(document.getElementById("archiveFiles").textContent);
+    const YEARS = Object.keys(ARCHIVE);
+    const TOTAL_ISSUES = YEARS.reduce((sum, y) => sum + ARCHIVE[y].length, 0);
+
+    const LANGS = [
+      { code: "en", label: "English", dir: "ltr" },
+      { code: "tr", label: "Türkçe", dir: "ltr" },
+      { code: "az", label: "Azərbaycanca", dir: "ltr" },
+      { code: "azb", label: "تۆرکجه", dir: "rtl" },
+      { code: "fa", label: "فارسی", dir: "rtl" }
+    ];
+
+    const I18N = {
+      en: {
+        title: "The Complete Nasreddin Journal Archive (1906~1931)",
+        subtitle: "Molla Nasreddin — satirical weekly of the Caucasus",
+        intro:
+          "This site presents the full surviving run of Molla Nasreddin (Molla Nəsrəddin), the influential Azerbaijani satirical magazine founded by Jalil Mammadguluzadeh and first published in Tiflis in 1906. Browse by year and preview or download any issue on MEGA.",
+        yearsHeading: "Browse by year",
+        issuesLabel: "issues",
+        issue: "Issue",
+        yearOf: "Year",
+        issuesInYear: "{count} issues",
+        yearsCount: "{count} years",
+        totalIssues: "{count} issues total",
+        span: "1906–1931",
+        openMega: "Open on MEGA",
+        otherFiles: "Other archive files",
+        alternate: "alternate scan",
+        backHome: "All years",
+        backYear: "Back to year",
+        home: "Archive",
+        megaHint: "Each link opens MEGA in a new tab and selects the PDF. Open the file’s menu and choose Preview or Download.",
+        footer:
+          "Molla Nasreddin archive",
+        filename: "File"
+      },
+      tr: {
+        title: "Tam Nasreddin Dergisi Arşivi (1906~1931)",
+        subtitle: "Molla Nasreddin — Kafkasya’nın hiciv dergisi",
+        intro:
+          "Bu site, Celil Memmedguluzade’nin kurduğu ve 1906’da Tiflis’te yayımlanmaya başlayan etkili Azerbaycan hiciv dergisi Molla Nasreddin’in (Molla Nəsrəddin) günümüze ulaşan tam serisini sunar. Yıla göre göz atın, istediğiniz sayıyı MEGA’da önizleyin veya indirin.",
+        yearsHeading: "Yıla göre göz at",
+        issuesLabel: "sayı",
+        issue: "Sayı",
+        yearOf: "Yıl",
+        issuesInYear: "{count} sayı",
+        yearsCount: "{count} yıl",
+        totalIssues: "Toplam {count} sayı",
+        span: "1906–1931",
+        openMega: "MEGA’da aç",
+        otherFiles: "Diğer arşiv dosyaları",
+        alternate: "alternatif tarama",
+        backHome: "Tüm yıllar",
+        backYear: "Yıla dön",
+        home: "Arşiv",
+        megaHint: "Her bağlantı MEGA’yı yeni bir sekmede açar ve PDF’yi seçer. Dosya menüsünden Önizle veya İndir’i seçin.",
+        footer:
+          "Molla Nasreddin arşivi",
+        filename: "Dosya"
+      },
+      az: {
+        title: "Tam Molla Nəsrəddin Jurnalı Arxivi (1906~1931)",
+        subtitle: "Molla Nəsrəddin — Qafqazın satirik jurnali",
+        intro:
+          "Bu sayt Cəlil Məmmədquluzadənin təsis etdiyi və 1906-cı ildə Tiflisdə nəşrə başlayan nüfuzlu Azərbaycan satirik jurnalı Molla Nəsrəddinin bu günə gəlib çatmış tam silsiləsini təqdim edir. İllər üzrə baxın, istədiyiniz nömrəni MEGA-da açın və ya endirin.",
+        yearsHeading: "İllər üzrə bax",
+        issuesLabel: "nömrə",
+        issue: "Nömrə",
+        yearOf: "İl",
+        issuesInYear: "{count} nömrə",
+        yearsCount: "{count} il",
+        totalIssues: "Cəmi {count} nömrə",
+        span: "1906–1931",
+        openMega: "MEGA-da aç",
+        otherFiles: "Digər arxiv faylları",
+        alternate: "alternativ skan",
+        backHome: "Bütün illər",
+        backYear: "İlə qayıt",
+        home: "Arxiv",
+        megaHint: "Hər keçid MEGA-nı yeni vərəqdə açır və PDF-i seçir. Fayl menyusundan önizləmə və ya endirməni seçin.",
+        footer:
+          "Molla Nəsrəddin arxivi",
+        filename: "Fayl"
+      },
+      azb: {
+        title: "مُلا نصرالدین ژورنالی آرشیوی (۱۹۰۶~۱۹۳۱)",
+        subtitle: "موللا نصرالدین — قفقازین ساتیریک ژورنالی",
+        intro:
+          "بو سایت جلیل محمدقلی‌زاده‌نین قوردوغو و ۱۹۰۶-جی ایلده تفلیس‌ده نشره باشلایان نوفوذلو آذربایجان ساتیریک ژورنالی موللا نصرالدینین بوگونه گلیب چاتمیش تام سیراسی‌نی تقدیم ائدیر.",
+        yearsHeading: "ایللر اوزره باخ",
+        issuesLabel: "نومره",
+        issue: "نومره",
+        yearOf: "ایل",
+        issuesInYear: "{count} نومره",
+        yearsCount: "{count} ایل",
+        totalIssues: "جمعی {count} نومره",
+        span: "۱۹۰۶–۱۹۳۱",
+        openMega: "مئگادا آچ",
+        otherFiles: "باشقا فایللار",
+        alternate: "باشقا نۆسخه",
+        backHome: "بوتون ایللر",
+        backYear: "ایله قاییت",
+        home: "آرشیو",
+        megaHint: "فایل مئگادا سئچیلمیش اوْلور. فایلؽن مئنوسوندان اونا باخا بیلرسینیز و یا اونو یۆکله‌یه بیلرسینیز.",
+        footer:
+          "مُلا نصرالدین آرشیوی",
+        filename: "فایل"
+      },
+      fa: {
+        title: "آرشیو کامل مجلهٔ ملا نصرالدین (۱۹۰۶~۱۹۳۱)",
+        subtitle: "ملا نصرالدین — مجلهٔ طنز قفقاز",
+        intro:
+          "این وب‌گاه دورهٔ کامل باقی‌ماندهٔ مجلهٔ طنز آذربایجانی ملا نصرالدین را ارائه می‌دهد؛ نشریه‌ای تأثیرگذار که جلیل محمدقلی‌زاده بنیان نهاد و انتشار آن از سال ۱۹۰۶ در تفلیس آغاز شد. سال انتشار را انتخاب کنید تا بتوانید هر شماره را در مگا ببینید یا دانلود کنید.",
+        yearsHeading: "مرور بر پایهٔ سال",
+        issuesLabel: "شماره",
+        issue: "شماره",
+        yearOf: "سال",
+        issuesInYear: "{count} شماره",
+        yearsCount: "{count} سال",
+        totalIssues: "در مجموع {count} شماره",
+        span: "۱۹۰۶–۱۹۳۱",
+        openMega: "باز کردن در مگا",
+        otherFiles: "فایل‌های دیگر آرشیو",
+        alternate: "اسکن دیگر",
+        backHome: "همهٔ سال‌ها",
+        backYear: "بازگشت به سال",
+        home: "آرشیو",
+        megaHint: "هر پیوند مگا را در زبانه‌ای تازه باز می‌کند و فایل را انتخاب می‌کند. برای دیدن یا دانلود فایل، منوی آن را باز کنید.",
+        footer:
+          "آرشیو ملا نصرالدین",
+        filename: "پرونده"
+      }
+    };
+
+    const savedLanguage = localStorage.getItem("mn-lang");
+    const state = {
+      lang: Object.hasOwn(I18N, savedLanguage) ? savedLanguage : "en",
+      view: "home",
+      year: null,
+      file: null
+    };
+
+    function localDigits(value) {
+      const text = String(value);
+      return ["fa", "azb"].includes(state.lang)
+        ? text.replace(/[0-9]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit])
+        : text;
+    }
+
+    function t(key, vars) {
+      const pack = I18N[state.lang] || I18N.en;
+      let s = pack[key] != null ? pack[key] : (I18N.en[key] || key);
+      if (vars) {
+        Object.keys(vars).forEach((k) => {
+          s = s.replace(new RegExp("\\{" + k + "\\}", "g"), localDigits(vars[k]));
+        });
+      }
+      return s;
+    }
+
+    function issuesForYear(year) {
+      if (!Object.hasOwn(ARCHIVE, year)) return [];
+      return ARCHIVE[year].map(([path, url]) => {
+        const file = path.split("/").pop();
+        const match = file.match(/_(\d+)(-alt)?\.pdf$/i);
+        return { file, path, url, issue: match ? Number(match[1]) : null, alternate: Boolean(match?.[2]) };
+      });
+    }
+
+    function issueLabel(item) {
+      if (item.issue == null) return item.file;
+      const label = t("issue") + " " + localDigits(item.issue);
+      return item.alternate ? label + " (" + t("alternate") + ")" : label;
+    }
+
+    function setLang(code) {
+      if (!Object.hasOwn(I18N, code)) code = "en";
+      state.lang = code;
+      localStorage.setItem("mn-lang", code);
+      const meta = LANGS.find((l) => l.code === code) || LANGS[0];
+      document.documentElement.lang = code === "azb" ? "azb" : code;
+      document.documentElement.dir = meta.dir;
+      applyStaticText();
+      renderLangBar();
+      renderCurrent();
+      writeHash();
+    }
+
+    function applyStaticText() {
+      document.title = t("title");
+      document.getElementById("siteTitle").textContent = t("title");
+      document.getElementById("siteSubtitle").textContent = t("subtitle");
+      document.getElementById("siteIntro").textContent = t("intro");
+      document.getElementById("yearsHeading").textContent = t("yearsHeading");
+      document.getElementById("otherFilesHeading").textContent = t("otherFiles");
+      document.getElementById("siteFooter").textContent = t("footer");
+      document.getElementById("siteStats").innerHTML =
+        "<span>" + t("span") + "</span>" +
+        "<span>" + t("yearsCount", { count: YEARS.length }) + "</span>" +
+        "<span>" + t("totalIssues", { count: TOTAL_ISSUES }) + "</span>";
+
+      const backArrow = document.documentElement.dir === "rtl" ? "→ " : "← ";
+      document.getElementById("backHome").textContent = backArrow + t("backHome");
+      document.getElementById("backYear").textContent = backArrow + t("backYear");
+      document.getElementById("yearHint").textContent = t("megaHint");
+      document.getElementById("previewHint").textContent = t("megaHint");
+      document.getElementById("previewMegaBtn").textContent = t("openMega");
+    }
+
+    function renderLangBar() {
+      const bar = document.getElementById("langBar");
+      bar.innerHTML = "";
+      LANGS.forEach((l) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = l.label;
+        b.className = l.code === state.lang ? "active" : "";
+        b.setAttribute("aria-pressed", l.code === state.lang ? "true" : "false");
+        b.addEventListener("click", () => setLang(l.code));
+        bar.appendChild(b);
+      });
+    }
+
+    function showView(name) {
+      document.getElementById("viewHome").classList.toggle("active", name === "home");
+      document.getElementById("viewYear").classList.toggle("active", name === "year");
+      document.getElementById("viewPreview").classList.toggle("active", name === "preview");
+      state.view = name;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function writeHash() {
+      let h = "#/" + state.lang;
+      if (state.view === "year" && state.year) h += "/year/" + state.year;
+      else if (state.view === "preview" && state.year && state.file) {
+        h += "/year/" + state.year + "/issue/" + encodeURIComponent(state.file);
+      }
+      if (location.hash !== h) history.replaceState(null, "", h);
+    }
+
+    function parseHash() {
+      const raw = (location.hash || "").replace(/^#\/?/, "");
+      const parts = raw.split("/").filter(Boolean);
+      let lang = state.lang;
+      let i = 0;
+      if (Object.hasOwn(I18N, parts[0])) {
+        lang = parts[0];
+        i = 1;
+      }
+      let view = "home";
+      let year = null;
+      let file = null;
+      if (parts[i] === "year" && Object.hasOwn(ARCHIVE, parts[i + 1])) {
+        year = parts[i + 1];
+        view = "year";
+        if (parts[i + 2] === "issue" && parts[i + 3]) {
+          try { file = decodeURIComponent(parts[i + 3]); } catch { return { lang, view, year, file }; }
+          const ok = issuesForYear(year).some((x) => x.file === file);
+          if (ok) view = "preview";
+          else file = null;
+        }
+      }
+      return { lang, view, year, file };
+    }
+
+    function goHome() {
+      state.year = null;
+      state.file = null;
+      showView("home");
+      renderHome();
+      writeHash();
+    }
+
+    function goYear(year) {
+      if (!Object.hasOwn(ARCHIVE, year)) return;
+      state.year = year;
+      state.file = null;
+      showView("year");
+      renderYear();
+      writeHash();
+    }
+
+    function goPreview(year, file) {
+      const item = issuesForYear(year).find((x) => x.file === file);
+      if (!item) return;
+      state.year = year;
+      state.file = file;
+      showView("preview");
+      renderPreview(item);
+      writeHash();
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("yearGrid");
+      grid.innerHTML = "";
+      YEARS.forEach((year) => {
+        const count = ARCHIVE[year].length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "year-tile";
+        btn.innerHTML =
+          '<span class="y">' + localDigits(year) + "</span>" +
+          '<span class="c">' + t("issuesInYear", { count: count }) + "</span>";
+        btn.addEventListener("click", () => goYear(year));
+        grid.appendChild(btn);
+      });
+      document.getElementById("otherFilesGrid").replaceChildren(
+        ...OTHER_FILES.map(([path, url]) => fileCard({ path, url }))
+      );
+    }
+
+    function renderYear() {
+      const year = state.year;
+      const issues = issuesForYear(year);
+      document.getElementById("yearHeading").textContent =
+        t("yearOf") + " " + localDigits(year) + " · " + t("issuesInYear", { count: issues.length });
+
+      const crumb = document.getElementById("yearCrumb");
+      crumb.innerHTML = "";
+      const aHome = document.createElement("a");
+      aHome.textContent = t("home");
+      aHome.href = "#/" + state.lang;
+      aHome.addEventListener("click", (e) => { e.preventDefault(); goHome(); });
+      crumb.appendChild(aHome);
+      const sep = document.createElement("span");
+      sep.className = "sep";
+      sep.textContent = "›";
+      crumb.appendChild(sep);
+      const cur = document.createElement("span");
+      cur.textContent = localDigits(year);
+      crumb.appendChild(cur);
+
+      document.getElementById("issueGrid").replaceChildren(...issues.map((item) => fileCard(item, year)));
+    }
+
+    function fileCard(item, year) {
+      const card = document.createElement("article");
+      card.className = "issue-card";
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      if (year) {
+        const title = document.createElement("a");
+        title.className = "title";
+        title.textContent = issueLabel(item);
+        title.href = "#/" + state.lang + "/year/" + year + "/issue/" + encodeURIComponent(item.file);
+        meta.appendChild(title);
+      }
+      const path = document.createElement("bdi");
+      path.className = year ? "fname" : "title";
+      path.textContent = item.path;
+      meta.appendChild(path);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const link = document.createElement("a");
+      link.className = "btn btn-primary";
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = t("openMega");
+      link.setAttribute("aria-label", t("openMega") + ": " + item.path);
+      actions.appendChild(link);
+      card.append(meta, actions);
+      return card;
+    }
+
+    function renderPreview(item) {
+      document.getElementById("previewHeading").textContent =
+        t("yearOf") + " " + localDigits(state.year) + " · " + issueLabel(item);
+      document.getElementById("previewFname").textContent = item.path;
+      document.getElementById("previewMegaBtn").href = item.url;
+
+      const crumb = document.getElementById("previewCrumb");
+      crumb.innerHTML = "";
+      const aHome = document.createElement("a");
+      aHome.textContent = t("home");
+      aHome.href = "#/" + state.lang;
+      aHome.addEventListener("click", (e) => { e.preventDefault(); goHome(); });
+      const aYear = document.createElement("a");
+      aYear.textContent = localDigits(state.year);
+      aYear.href = "#/" + state.lang + "/year/" + state.year;
+      aYear.addEventListener("click", (e) => { e.preventDefault(); goYear(state.year); });
+      const sep1 = document.createElement("span");
+      sep1.className = "sep";
+      sep1.textContent = "›";
+      const sep2 = document.createElement("span");
+      sep2.className = "sep";
+      sep2.textContent = "›";
+      const cur = document.createElement("span");
+      cur.textContent = issueLabel(item);
+      crumb.appendChild(aHome);
+      crumb.appendChild(sep1);
+      crumb.appendChild(aYear);
+      crumb.appendChild(sep2);
+      crumb.appendChild(cur);
+    }
+
+    function renderCurrent() {
+      if (state.view === "preview" && state.year && state.file) {
+        goPreview(state.year, state.file);
+        return;
+      }
+      if (state.view === "year" && state.year && ARCHIVE[state.year]) {
+        showView("year");
+        renderYear();
+        return;
+      }
+      showView("home");
+      renderHome();
+    }
+
+    function applyRouteFromHash() {
+      const r = parseHash();
+      if (r.lang !== state.lang) {
+        state.lang = r.lang;
+        localStorage.setItem("mn-lang", r.lang);
+        const meta = LANGS.find((l) => l.code === r.lang) || LANGS[0];
+        document.documentElement.lang = r.lang === "azb" ? "azb" : r.lang;
+        document.documentElement.dir = meta.dir;
+      }
+      state.view = r.view;
+      state.year = r.year;
+      state.file = r.file;
+      applyStaticText();
+      renderLangBar();
+      renderCurrent();
+      writeHash();
+    }
+
+    document.getElementById("backHome").addEventListener("click", goHome);
+    document.getElementById("backYear").addEventListener("click", () => {
+      if (state.year) goYear(state.year);
+      else goHome();
+    });
+    window.addEventListener("hashchange", applyRouteFromHash);
+
+    // Init
+    (function init() {
+      const r = parseHash();
+      state.lang = r.lang;
+      state.view = r.view;
+      state.year = r.year;
+      state.file = r.file;
+      const meta = LANGS.find((l) => l.code === state.lang) || LANGS[0];
+      document.documentElement.lang = state.lang === "azb" ? "azb" : state.lang;
+      document.documentElement.dir = meta.dir;
+      applyStaticText();
+      renderLangBar();
+      renderCurrent();
+      writeHash();
+    })();
+  </script>
+</body>
+</html>
